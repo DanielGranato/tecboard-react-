@@ -15,7 +15,7 @@ function FormularioDeEvento( {temas, aoSubmeter} ) {
       tema: temas.find(function (item) {
         return item.id == formData.get('tema')
       }),
-      data: new Date(formData.get('dataEvento')),
+      data: new Date(`${formData.get('dataEvento')}T00:00:00`),
       titulo: formData.get('nomeEvento')
     }
     aoSubmeter(evento)
@@ -27,19 +27,19 @@ function FormularioDeEvento( {temas, aoSubmeter} ) {
       <div className="campos">
       <CampoDeFormulario>
         <Label htmlFor="nome">Qual o nome do evento?</Label>
-        <CampoDeEntrada type="text" id="nome" name="nomeEvento" />
+        <CampoDeEntrada type="text" id="nome" name="nomeEvento" required />
       </CampoDeFormulario>
       <CampoDeFormulario>
         <Label htmlFor="capa">Qual o endereço da imagem de capa?</Label>
-        <CampoDeEntrada type="text" id="capa" name="capa" />
+        <CampoDeEntrada type="text" id="capa" name="capa" required />
       </CampoDeFormulario>
       <CampoDeFormulario>
         <Label htmlFor="data">Data do evento</Label>
-        <CampoDeEntrada type="date" id="data" name="dataEvento" />
+        <CampoDeEntrada type="date" id="data" name="dataEvento" required />
       </CampoDeFormulario>
       <CampoDeFormulario>
         <Label htmlFor="tema">Tema do evento</Label>
-        <ListaSuspensa id="tema" name="tema" itens={temas} />
+        <ListaSuspensa id="tema" name="tema" required itens={temas} />
       </CampoDeFormulario>
       </div>
       <div className="acoes">
